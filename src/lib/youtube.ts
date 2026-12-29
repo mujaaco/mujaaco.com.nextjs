@@ -44,7 +44,7 @@ function toRelease(
   snippet?: { title?: string; publishedAt?: string },
   itemCount?: number,
 ): Release | null {
-  if (!id.startsWith("OLAK5uy")) return null;
+  if (!id?.startsWith("OLAK5uy")) return null;
   return {
     id,
     title: snippet?.title ?? "Release",
@@ -58,7 +58,7 @@ async function fetchChannelPlaylists(
   channelId: string,
 ): Promise<Release[]> {
   const params = new URLSearchParams({
-    part: "snippet,contentDetails",
+    part: "snippet,contentDetails,id",
     channelId,
     maxResults: "50",
     key: apiKey,
@@ -77,11 +77,17 @@ async function fetchChannelPlaylists(
   }
 
   const data = (await res.json()) as YouTubePlaylistsResponse;
-  return (data.items ?? [])
+  const releases = (data.items ?? [])
     .map((item) =>
       toRelease(item.id, item.snippet, item.contentDetails?.itemCount),
     )
     .filter((r): r is Release => r !== null);
+
+  console.log(
+    `playlists.list (${channelId}): ${data.items?.length ?? 0} total, ${releases.length} releases`,
+    releases.map((r) => r.title),
+  );
+  return releases;
 }
 
 async function searchChannelPlaylists(
@@ -110,11 +116,17 @@ async function searchChannelPlaylists(
   }
 
   const data = (await res.json()) as YouTubeSearchResponse;
-  return (data.items ?? [])
+  const releases = (data.items ?? [])
     .map((item) =>
       item.id?.playlistId ? toRelease(item.id.playlistId, item.snippet) : null,
     )
     .filter((r): r is Release => r !== null);
+
+  console.log(
+    `search.list (${channelId}): ${releases.length} releases`,
+    releases.map((r) => r.title),
+  );
+  return releases;
 }
 
 export async function getReleases(): Promise<Release[]> {
@@ -134,17 +146,32 @@ export async function getReleases(): Promise<Release[]> {
     }
   };
 
-  const [oac, topic, searched] = await Promise.all([
+  const [oac, topic] = await Promise.all([
     fetchChannelPlaylists(apiKey, OAC_CHANNEL_ID),
     fetchChannelPlaylists(apiKey, TOPIC_CHANNEL_ID),
-    searchChannelPlaylists(apiKey, OAC_CHANNEL_ID),
   ]);
 
   add(oac);
   add(topic);
-  add(searched);
 
-  return [...collected.values()].sort((a, b) =>
+  // Only run the expensive search.list (100 quota units) if playlists.list
+  // returned nothing, to avoid exhausting the daily quota.
+  if (collected.size === 0) {
+    const [searchedOac, searchedTopic] = await Promise.all([
+      searchChannelPlaylists(apiKey, OAC_CHANNEL_ID),
+      searchChannelPlaylists(apiKey, TOPIC_CHANNEL_ID),
+    ]);
+    add(searchedOac);
+    add(searchedTopic);
+  }
+
+  const releases = [...collected.values()].sort((a, b) =>
     (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""),
   );
+
+  console.log(
+    `getReleases: ${releases.length} releases`,
+    releases.map((r) => r.title),
+  );
+  return releases;
 }
