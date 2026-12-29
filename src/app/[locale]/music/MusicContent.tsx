@@ -720,11 +720,6 @@ export function MusicContent({ locale, t, releases = [] }: MusicContentProps) {
                           <h4 className="text-sm font-bold text-foreground truncate">
                             {release.title}
                           </h4>
-                          {release.itemCount ? (
-                            <p className="text-[11px] text-foreground/35 mt-0.5">
-                              {release.itemCount} {t.tracks}
-                            </p>
-                          ) : null}
                         </div>
                         <a
                           href={`https://music.youtube.com/playlist?list=${release.id}`}

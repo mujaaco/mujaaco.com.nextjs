@@ -1,177 +1,112 @@
+import { unstable_cache } from "next/cache";
+
 export interface Release {
   id: string;
   title: string;
-  itemCount?: number;
-  publishedAt?: string;
 }
 
 // Official Artist Channel (@MujaaMusic)
 const OAC_CHANNEL_ID = "UC1N2ppS1Ee0v3eBwhOwRR5A";
-// Auto-generated "Mujaa - Topic" channel (owns the OLAK release playlists)
-const TOPIC_CHANNEL_ID = "UCN4NnkaqAlCx2yjrIMELdaw";
+// Public web key used by YouTube's own web client (keyless, no API key needed)
+const INNERTUBE_API_KEY = "AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8";
+const INNERTUBE_BROWSE_URL = "https://www.youtube.com/youtubei/v1/browse";
 
-interface YouTubePlaylistItem {
-  id: string;
-  snippet?: {
-    title?: string;
-    publishedAt?: string;
-  };
-  contentDetails?: {
-    itemCount?: number;
-  };
+interface Title {
+  content?: string;
+  runs?: { text?: string }[];
 }
 
-interface YouTubePlaylistsResponse {
-  items?: YouTubePlaylistItem[];
-}
-
-interface YouTubeSearchItem {
-  id?: {
-    playlistId?: string;
-  };
-  snippet?: {
-    title?: string;
-    publishedAt?: string;
+interface LockupMetadata {
+  lockupMetadataViewModel?: {
+    title?: Title;
   };
 }
 
-interface YouTubeSearchResponse {
-  items?: YouTubeSearchItem[];
+function readTitle(title?: Title): string {
+  if (title?.content) return title.content;
+  if (title?.runs)
+    return title.runs
+      .map((r) => r.text ?? "")
+      .join("")
+      .trim();
+  return "Release";
 }
 
-function toRelease(
-  id: string,
-  snippet?: { title?: string; publishedAt?: string },
-  itemCount?: number,
-): Release | null {
-  if (!id?.startsWith("OLAK5uy")) return null;
-  return {
-    id,
-    title: snippet?.title ?? "Release",
-    itemCount,
-    publishedAt: snippet?.publishedAt,
-  };
-}
+function extractReleases(data: unknown): Release[] {
+  const releases: Release[] = [];
+  const seen = new Set<string>();
 
-async function fetchChannelPlaylists(
-  apiKey: string,
-  channelId: string,
-): Promise<Release[]> {
-  const params = new URLSearchParams({
-    part: "snippet,contentDetails,id",
-    channelId,
-    maxResults: "50",
-    key: apiKey,
-  });
-
-  const res = await fetch(
-    `https://www.googleapis.com/youtube/v3/playlists?${params.toString()}`,
-    { next: { revalidate: 3600 } },
-  );
-
-  if (!res.ok) {
-    console.error(
-      `YouTube playlists.list error (${channelId}): ${res.status} ${await res.text()}`,
-    );
-    return [];
-  }
-
-  const data = (await res.json()) as YouTubePlaylistsResponse;
-  const releases = (data.items ?? [])
-    .map((item) =>
-      toRelease(item.id, item.snippet, item.contentDetails?.itemCount),
-    )
-    .filter((r): r is Release => r !== null);
-
-  console.log(
-    `playlists.list (${channelId}): ${data.items?.length ?? 0} total, ${releases.length} releases`,
-    releases.map((r) => r.title),
-  );
-  return releases;
-}
-
-async function searchChannelPlaylists(
-  apiKey: string,
-  channelId: string,
-): Promise<Release[]> {
-  const params = new URLSearchParams({
-    part: "snippet",
-    channelId,
-    type: "playlist",
-    order: "date",
-    maxResults: "50",
-    key: apiKey,
-  });
-
-  const res = await fetch(
-    `https://www.googleapis.com/youtube/v3/search?${params.toString()}`,
-    { next: { revalidate: 3600 } },
-  );
-
-  if (!res.ok) {
-    console.error(
-      `YouTube search.list error (${channelId}): ${res.status} ${await res.text()}`,
-    );
-    return [];
-  }
-
-  const data = (await res.json()) as YouTubeSearchResponse;
-  const releases = (data.items ?? [])
-    .map((item) =>
-      item.id?.playlistId ? toRelease(item.id.playlistId, item.snippet) : null,
-    )
-    .filter((r): r is Release => r !== null);
-
-  console.log(
-    `search.list (${channelId}): ${releases.length} releases`,
-    releases.map((r) => r.title),
-  );
-  return releases;
-}
-
-export async function getReleases(): Promise<Release[]> {
-  const apiKey = process.env.YOUTUBE_API_KEY;
-  if (!apiKey) {
-    console.warn("YOUTUBE_API_KEY is not configured — releases will be empty.");
-    return [];
-  }
-
-  const collected = new Map<string, Release>();
-
-  const add = (releases: Release[]) => {
-    for (const release of releases) {
-      if (!collected.has(release.id)) {
-        collected.set(release.id, release);
-      }
+  const walk = (node: unknown): void => {
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item);
+      return;
     }
+    if (!node || typeof node !== "object") return;
+
+    const obj = node as Record<string, unknown>;
+    const contentType = obj.contentType;
+    const contentId = obj.contentId;
+
+    if (
+      contentType === "LOCKUP_CONTENT_TYPE_ALBUM" &&
+      typeof contentId === "string" &&
+      contentId.startsWith("OLAK") &&
+      !seen.has(contentId)
+    ) {
+      seen.add(contentId);
+      const metadata = (obj.metadata as LockupMetadata | undefined)
+        ?.lockupMetadataViewModel;
+      releases.push({
+        id: contentId,
+        title: readTitle(metadata?.title),
+      });
+    }
+
+    for (const value of Object.values(obj)) walk(value);
   };
 
-  const [oac, topic] = await Promise.all([
-    fetchChannelPlaylists(apiKey, OAC_CHANNEL_ID),
-    fetchChannelPlaylists(apiKey, TOPIC_CHANNEL_ID),
-  ]);
-
-  add(oac);
-  add(topic);
-
-  // Only run the expensive search.list (100 quota units) if playlists.list
-  // returned nothing, to avoid exhausting the daily quota.
-  if (collected.size === 0) {
-    const [searchedOac, searchedTopic] = await Promise.all([
-      searchChannelPlaylists(apiKey, OAC_CHANNEL_ID),
-      searchChannelPlaylists(apiKey, TOPIC_CHANNEL_ID),
-    ]);
-    add(searchedOac);
-    add(searchedTopic);
-  }
-
-  const releases = [...collected.values()].sort((a, b) =>
-    (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""),
-  );
-
-  console.log(
-    `getReleases: ${releases.length} releases`,
-    releases.map((r) => r.title),
-  );
+  walk(data);
   return releases;
 }
+
+async function fetchReleases(): Promise<Release[]> {
+  try {
+    const res = await fetch(
+      `${INNERTUBE_BROWSE_URL}?key=${INNERTUBE_API_KEY}&prettyPrint=false`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          context: {
+            client: {
+              clientName: "WEB",
+              clientVersion: "2.20240101.00.00",
+              hl: "en",
+            },
+          },
+          browseId: OAC_CHANNEL_ID,
+        }),
+      },
+    );
+
+    if (!res.ok) {
+      console.error(`Innertube browse error: ${res.status}`);
+      return [];
+    }
+
+    const data = await res.json();
+    const releases = extractReleases(data);
+    console.log(
+      `getReleases: ${releases.length} releases`,
+      releases.map((r) => r.title),
+    );
+    return releases;
+  } catch (error) {
+    console.error("Error fetching YouTube releases:", error);
+    return [];
+  }
+}
+
+export const getReleases = unstable_cache(fetchReleases, ["mujaa-releases"], {
+  revalidate: 3600,
+});
