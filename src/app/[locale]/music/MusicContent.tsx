@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import { useState } from "react";
 import { videos } from "@/content/videos";
+import type { Release } from "@/lib/youtube";
 
 const SpotifyIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} fill="currentColor">
@@ -91,31 +92,32 @@ interface MusicContentProps {
     artistDescription: string;
     artistStory: string;
   };
+  releases?: Release[];
 }
 
 const streamingPlatforms = [
   {
     name: "Spotify",
     icon: SpotifyIcon,
-    url: "https://open.spotify.com/artist/24n3um6erIOUxobs69qDPX",
+    url: "https://open.spotify.com/artist/7k8s6XE0mfgor0vx0iZN8m",
     color: "#1ED760",
   },
   {
     name: "Apple Music",
     icon: AppleMusicIcon,
-    url: "https://music.apple.com/fr/artist/mujaa/6800033494",
+    url: "https://music.apple.com/en/artist/mujaa/6848247591",
     color: "#FA243C",
+  },
+  {
+    name: "YouTube Music",
+    icon: YouTubeIcon,
+    url: "https://music.youtube.com/channel/UCN4NnkaqAlCx2yjrIMELdaw",
+    color: "#FF0000",
   },
   {
     name: "YouTube",
     icon: YouTubeIcon,
     url: "https://www.youtube.com/@MujaaMusic",
-    color: "#FF0000",
-  },
-  {
-    name: "YouTube Music",
-    icon: YouTubeIcon,
-    url: "https://music.youtube.com/@MujaaMusic",
     color: "#FF0000",
   },
   {
@@ -127,13 +129,13 @@ const streamingPlatforms = [
   {
     name: "Deezer",
     icon: DeezerIcon,
-    url: "https://www.deezer.com/en/artist/409144252",
+    url: "https://www.deezer.com/fr/artist/433884182",
     color: "#A238FF",
   },
   {
     name: "Amazon Music",
     icon: AmazonMusicIcon,
-    url: "https://music.amazon.fr/artists/B0HDMF43R7",
+    url: "https://music.amazon.fr/artists/B0HWH5F6LQ",
     color: "#46C3D0",
   },
   {
@@ -151,7 +153,7 @@ const streamingPlatforms = [
   {
     name: "Tidal",
     icon: TidalIcon,
-    url: "https://tidal.com/browse/artist/",
+    url: "https://tidal.com/artist/mujaa/92545235",
     color: "#000000",
   },
   {
@@ -164,9 +166,8 @@ const streamingPlatforms = [
 
 const musicVideos = videos.filter((v) => v.category === "music");
 const featuredVideo = musicVideos.find((v) => v.featured) ?? musicVideos[0];
-const youtubeMusicPlaylist = "OLAK5uy_nAor0lFvK6ZoNznx6nFA9uVU7yhR7qOLc";
 
-export function MusicContent({ locale, t }: MusicContentProps) {
+export function MusicContent({ locale, t, releases = [] }: MusicContentProps) {
   const [showStory, setShowStory] = useState(true);
   const [activeTab, setActiveTab] = useState<"kakashi" | "rockstar">("kakashi");
   const dir = locale === "ar" ? "rtl" : "ltr";
@@ -298,7 +299,7 @@ export function MusicContent({ locale, t }: MusicContentProps) {
                 <p className="text-[11px] text-foreground/40">Mujaa</p>
               </div>
               <a
-                href="https://open.spotify.com/artist/24n3um6erIOUxobs69qDPX"
+                href="https://open.spotify.com/artist/7k8s6XE0mfgor0vx0iZN8m"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ms-auto flex items-center gap-1 text-xs text-[#1ED760] hover:underline font-medium"
@@ -313,7 +314,7 @@ export function MusicContent({ locale, t }: MusicContentProps) {
             </div>
             <div className="rounded-xl overflow-hidden">
               <iframe
-                src="https://open.spotify.com/embed/artist/24n3um6erIOUxobs69qDPX?utm_source=generator"
+                src="https://open.spotify.com/embed/artist/7k8s6XE0mfgor0vx0iZN8m?utm_source=generator"
                 width="100%"
                 height="352"
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
@@ -337,7 +338,7 @@ export function MusicContent({ locale, t }: MusicContentProps) {
                 <p className="text-[11px] text-foreground/40">Mujaa</p>
               </div>
               <a
-                href="https://music.apple.com/fr/artist/mujaa/6800033494"
+                href="https://music.apple.com/en/artist/mujaa/6848247591"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ms-auto flex items-center gap-1 text-xs text-[#FA243C] hover:underline font-medium"
@@ -359,8 +360,7 @@ export function MusicContent({ locale, t }: MusicContentProps) {
                   overflow: "hidden",
                   borderRadius: "12px",
                 }}
-                sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation"
-                src="https://embed.music.apple.com/fr/artist/mujaa/6800033494"
+                src="https://embed.music.apple.com/fr/artist/mujaa/6848247591"
                 title="Apple Music Player"
               />
             </div>
@@ -504,13 +504,13 @@ export function MusicContent({ locale, t }: MusicContentProps) {
                     {[
                       {
                         label: locale === "ar" ? "سبوتيفاي" : "Spotify",
-                        url: "https://open.spotify.com/artist/24n3um6erIOUxobs69qDPX",
+                        url: "https://open.spotify.com/artist/7k8s6XE0mfgor0vx0iZN8m",
                         icon: SpotifyIcon,
                         color: "#1ED760",
                       },
                       {
                         label: locale === "ar" ? "أبل ميوزك" : "Apple Music",
-                        url: "https://music.apple.com/fr/artist/mujaa/6800033494",
+                        url: "https://music.apple.com/en/artist/mujaa/6848247591",
                         icon: AppleMusicIcon,
                         color: "#FA243C",
                       },
@@ -655,7 +655,7 @@ export function MusicContent({ locale, t }: MusicContentProps) {
             </div>
           )}
 
-          {/* YouTube Music Playlist */}
+          {/* Music Releases */}
           <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-red-500/[0.02] via-orange-500/[0.02] to-transparent p-6 sm:p-10 shadow-xl shadow-black/5 group">
             <div className="absolute top-0 left-0 w-72 h-72 bg-orange-500/[0.03] rounded-full blur-3xl -translate-y-1/2 -translate-x-1/4 pointer-events-none" />
             <div className="absolute bottom-0 right-0 w-64 h-64 bg-red-500/[0.03] rounded-full blur-3xl translate-y-1/2 translate-x-1/4 pointer-events-none" />
@@ -667,12 +667,16 @@ export function MusicContent({ locale, t }: MusicContentProps) {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-foreground">
-                    YouTube Music
+                    {locale === "ar"
+                      ? "الإصدارات"
+                      : locale === "fr"
+                        ? "Sorties"
+                        : "Releases"}
                   </h3>
                   <p className="text-sm text-foreground/40">@MujaaMusic</p>
                 </div>
                 <a
-                  href="https://music.youtube.com/@MujaaMusic"
+                  href="https://music.youtube.com/channel/UCN4NnkaqAlCx2yjrIMELdaw"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ms-auto inline-flex items-center gap-1.5 text-sm text-red-400 hover:text-red-300 font-medium transition-colors"
@@ -686,41 +690,54 @@ export function MusicContent({ locale, t }: MusicContentProps) {
                 </a>
               </div>
 
-              <div className="rounded-2xl overflow-hidden shadow-2xl shadow-black/20 ring-1 ring-white/5">
-                <iframe
-                  src={`https://www.youtube.com/embed/videoseries?list=${youtubeMusicPlaylist}`}
-                  width="100%"
-                  height="400"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  loading="lazy"
-                  className="w-full"
-                  title="YouTube Music Playlist"
-                />
-              </div>
-
-              <div className="flex items-center justify-between mt-4 pt-4 border-t border-white/[0.03]">
-                <p className="text-xs text-foreground/30 font-light">
-                  {locale === "ar"
-                    ? "قائمة تشغيل Rockstar الكاملة على YouTube Music"
-                    : locale === "fr"
-                      ? "Playlist Rockstar complète sur YouTube Music"
-                      : "Full Rockstar playlist on YouTube Music"}
+              {releases.length === 0 ? (
+                <p className="text-center text-foreground/30 text-sm py-6">
+                  {t.noPlaylists}
                 </p>
-                <a
-                  href={`https://music.youtube.com/playlist?list=${youtubeMusicPlaylist}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-foreground/40 hover:text-foreground font-medium transition-colors"
-                >
-                  <ExternalLink className="w-3 h-3" />
-                  {locale === "ar"
-                    ? "افتح في YouTube Music"
-                    : locale === "fr"
-                      ? "Ouvrir YouTube Music"
-                      : "Open in YouTube Music"}
-                </a>
-              </div>
+              ) : (
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {releases.map((release) => (
+                    <div
+                      key={release.id}
+                      className="rounded-2xl overflow-hidden shadow-xl shadow-black/20 ring-1 ring-white/5 bg-card/40 backdrop-blur-sm hover:ring-white/15 transition-all duration-300"
+                    >
+                      <div className="aspect-video w-full">
+                        <iframe
+                          src={`https://www.youtube.com/embed/videoseries?list=${release.id}`}
+                          width="100%"
+                          height="100%"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowFullScreen
+                          loading="lazy"
+                          className="w-full h-full"
+                          title={release.title}
+                        />
+                      </div>
+                      <div className="p-4 flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <h4 className="text-sm font-bold text-foreground truncate">
+                            {release.title}
+                          </h4>
+                          {release.itemCount ? (
+                            <p className="text-[11px] text-foreground/35 mt-0.5">
+                              {release.itemCount} {t.tracks}
+                            </p>
+                          ) : null}
+                        </div>
+                        <a
+                          href={`https://music.youtube.com/playlist?list=${release.id}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="shrink-0 inline-flex items-center gap-1.5 text-xs text-red-400 hover:text-red-300 font-medium transition-colors"
+                          aria-label={release.title}
+                        >
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

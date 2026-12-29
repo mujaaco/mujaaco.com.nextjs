@@ -76,21 +76,21 @@ This document describes **two related entities** backed by the same real person:
 - X (Twitter): https://x.com/mujaaco
 - dev.to: https://dev.to/mujaaco
 - Reddit: https://reddit.com/user/mujaaco
-- YouTube (coding & lifestyle): https://youtube.com/@mujaaco
+- YouTube (coding & lifestyle): https://www.youtube.com/@mujaaco
 
 #### Music (Mujaa)
-- Spotify: https://open.spotify.com/artist/24n3um6erIOUxobs69qDPX
-- Apple Music: https://music.apple.com/fr/artist/mujaa/6800033494
-- YouTube (music): https://youtube.com/@MujaaMusic
-- YouTube Music: https://music.youtube.com/@MujaaMusic
+- Spotify: https://open.spotify.com/artist/7k8s6XE0mfgor0vx0iZN8m
+- Apple Music: https://music.apple.com/en/artist/mujaa/6848247591
+- YouTube Music: https://music.youtube.com/channel/UCN4NnkaqAlCx2yjrIMELdaw
+- YouTube (music): https://www.youtube.com/@MujaaMusic
 - SoundCloud: https://soundcloud.com/mujaaco
 - Instagram: https://instagram.com/mujaaco
 - TikTok: https://tiktok.com/@mujaaco
-- Deezer: https://www.deezer.com/en/artist/409144252
+- Deezer: https://www.deezer.com/fr/artist/433884182
 - Anghami: https://play.anghami.com/artist/29651679
 - Bandcamp: https://mujaaco.bandcamp.com
-- Tidal: https://tidal.com/browse/artist/mujaaco
-- Amazon Music: https://music.amazon.fr/artists/B0HDMF43R7
+- Tidal: https://tidal.com/artist/mujaa/92545235
+- Amazon Music: https://music.amazon.fr/artists/B0HWH5F6LQ
 - Pandora: https://www.pandora.com/artist/mujaaco
 - Email: hello@mujaaco.com
 

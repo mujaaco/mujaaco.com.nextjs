@@ -12,7 +12,7 @@ export interface Video {
 
 export const videos: Video[] = [
   {
-    id: "XLiBdOhSnF0",
+    id: "UKGFcwaBIHI",
     title: "Rockstar — Official Audio",
     description:
       'Official audio for "Rockstar" by Mujaa, from the upcoming Rockstar EP.',

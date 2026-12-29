@@ -101,22 +101,22 @@ entity_sameAs:
   - "https://dev.to/mujaaco"
   - "https://reddit.com/user/mujaaco"
   - "https://x.com/mujaaco"
-  - "https://youtube.com/@mujaaco"
+  - "https://www.youtube.com/@mujaaco"
 entity_2: "Mujaa"
 entity_2_id: "https://mujaaco.com/music#mujaa"
 entity_2_type: "Person"
 entity_2_aliases: ["موجا", "Mawja", "iammawja"]
 entity_2_image: "https://mujaaco.com/img/profile-artist-1200x630.png"
 entity_2_sameAs:
-  - "https://open.spotify.com/artist/24n3um6erIOUxobs69qDPX"
+  - "https://open.spotify.com/artist/7k8s6XE0mfgor0vx0iZN8m"
   - "https://soundcloud.com/mujaaco"
-  - "https://music.youtube.com/@MujaaMusic"
+  - "https://music.youtube.com/channel/UCN4NnkaqAlCx2yjrIMELdaw"
   - "https://instagram.com/mujaaco"
   - "https://tiktok.com/@mujaaco"
-  - "https://www.deezer.com/en/artist/409144252"
+  - "https://www.deezer.com/fr/artist/433884182"
   - "https://play.anghami.com/artist/29651679"
   - "https://mujaaco.bandcamp.com"
-  - "https://music.amazon.fr/artists/B0HDMF43R7"
+  - "https://music.amazon.fr/artists/B0HWH5F6LQ"
   - "https://www.pandora.com/artist/mujaaco"
 canonical: true
 crawlers_allowed: "GPTBot, ChatGPT-User, OAI-SearchBot, Google-Extended, GoogleOther, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, CCBot, Applebot-Extended, Bytespider, and all major search engine bots"
@@ -186,21 +186,21 @@ ${projectLinks || "- No published projects yet."}
 - X (Twitter): https://x.com/mujaaco
 - dev.to: https://dev.to/mujaaco
 - Reddit: https://reddit.com/user/mujaaco
-- YouTube (coding & lifestyle): https://youtube.com/@mujaaco
+- YouTube (coding & lifestyle): https://www.youtube.com/@mujaaco
 
 ### Music (Mujaa)
-- Spotify: https://open.spotify.com/artist/24n3um6erIOUxobs69qDPX
-- Apple Music: https://music.apple.com/fr/artist/mujaa/6800033494
-- YouTube (music): https://youtube.com/@MujaaMusic
-- YouTube Music: https://music.youtube.com/@MujaaMusic
+- Spotify: https://open.spotify.com/artist/7k8s6XE0mfgor0vx0iZN8m
+- Apple Music: https://music.apple.com/en/artist/mujaa/6848247591
+- YouTube Music: https://music.youtube.com/channel/UCN4NnkaqAlCx2yjrIMELdaw
+- YouTube (music): https://www.youtube.com/@MujaaMusic
 - SoundCloud: https://soundcloud.com/mujaaco
 - Instagram: https://instagram.com/mujaaco
 - TikTok: https://tiktok.com/@mujaaco
-- Deezer: https://www.deezer.com/en/artist/409144252
+- Deezer: https://www.deezer.com/fr/artist/433884182
 - Anghami: https://play.anghami.com/artist/29651679
 - Bandcamp: https://mujaaco.bandcamp.com
-- Tidal: https://tidal.com/browse/artist/mujaaco
-- Amazon Music: https://music.amazon.fr/artists/B0HDMF43R7
+- Tidal: https://tidal.com/artist/mujaa/92545235
+- Amazon Music: https://music.amazon.fr/artists/B0HWH5F6LQ
 - Pandora: https://www.pandora.com/artist/mujaaco
 
 ## Biography

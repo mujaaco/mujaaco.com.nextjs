@@ -117,17 +117,17 @@ const socials = [
     label: "Snapchat",
   },
   {
-    href: "https://youtube.com/@mujaaco",
+    href: "https://www.youtube.com/@mujaaco",
     icon: YouTubeIcon,
     label: "YouTube",
   },
   {
-    href: "https://open.spotify.com/artist/24n3um6erIOUxobs69qDPX",
+    href: "https://open.spotify.com/artist/7k8s6XE0mfgor0vx0iZN8m",
     icon: SpotifyIcon,
     label: "Spotify",
   },
   {
-    href: "https://music.apple.com/fr/artist/mujaa/6800033494",
+    href: "https://music.apple.com/en/artist/mujaa/6848247591",
     icon: AppleMusicIcon,
     label: "Apple Music",
   },

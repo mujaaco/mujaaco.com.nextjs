@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { localeLanguages } from "@/app/lib/seo";
 import { type Locale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { getReleases } from "@/lib/youtube";
 import { BreadcrumbStructuredData } from "../../components/BreadcrumbJsonLd";
 import {
   KakashiAlbumStructuredData,
@@ -63,6 +64,7 @@ export default async function MusicPage({
     ? (locale as Locale)
     : "en";
   const dict = getDictionary(validLocale);
+  const releases = await getReleases();
 
   return (
     <>
@@ -80,7 +82,7 @@ export default async function MusicPage({
           },
         ]}
       />
-      <MusicContent locale={validLocale} t={dict.music} />
+      <MusicContent locale={validLocale} t={dict.music} releases={releases} />
     </>
   );
 }
