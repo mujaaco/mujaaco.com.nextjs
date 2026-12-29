@@ -1,13 +1,19 @@
+const INDEXNOW_KEY = "c0d3447eddec6385046f371a394a2639";
+const BASE_URL = "https://mujaaco.com";
+
 export async function register() {
+  // Only submit once the production server is actually running (not during
+  // `next build`). Submitting during build happens before the deployment is
+  // live, so the search engines can't verify the key file yet and respond 403.
   if (
     process.env.NEXT_RUNTIME === "nodejs" &&
-    process.env.NODE_ENV === "production"
+    process.env.NEXT_PHASE === "phase-production-server"
   ) {
     const urls = [
-      "https://mujaaco.com/sitemap.xml",
-      "https://mujaaco.com/feed.xml",
-      "https://mujaaco.com/atom.xml",
-      "https://mujaaco.com/llms.txt",
+      `${BASE_URL}/sitemap.xml`,
+      `${BASE_URL}/feed.xml`,
+      `${BASE_URL}/atom.xml`,
+      `${BASE_URL}/llms.txt`,
     ];
 
     const pings = [
@@ -19,19 +25,20 @@ export async function register() {
 
     for (const { name, url } of pings) {
       try {
-        await fetch(url, {
+        const r = await fetch(url, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json; charset=utf-8" },
           body: JSON.stringify({
             host: "mujaaco.com",
-            key: "1dac02664f4d441084286ceca1a2640e",
-            keyLocation:
-              "https://mujaaco.com/1dac02664f4d441084286ceca1a2640e.txt",
+            key: INDEXNOW_KEY,
             urlList: urls,
           }),
           signal: AbortSignal.timeout(5000),
         });
-        console.log(`[auto-index] ✅ ${name}`);
+        const body = await r.text().catch(() => "");
+        console.log(
+          `[auto-index] ${r.ok ? "✅" : "⚠️"} ${name}: ${r.status}${r.ok ? "" : ` — ${body}`}`,
+        );
       } catch {
         console.log(
           `[auto-index] ⚠️ ${name} unreachable (site may not be live yet)`,

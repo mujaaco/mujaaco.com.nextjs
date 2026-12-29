@@ -15,13 +15,14 @@ import matter from "gray-matter";
  *   consoles, so neither is pinged here.
  * - IndexNow is the supported programmatic protocol for Bing, Yandex, Seznam,
  *   and Naver. The generic api.indexnow.org endpoint forwards to all of them.
- * - Submissions are accepted (200/202) only after the search engine verifies
- *   the key file at https://mujaaco.com/<KEY>.txt. A 403 means the key has not
- *   been verified yet — make sure the site is live before running this script.
+ * - Submissions are accepted (200) once the search engine verifies the key file
+ *   at https://mujaaco.com/<KEY>.txt. A 403 means the key has not been verified
+ *   yet — make sure the site is live AND the key file is reachable before
+ *   running this script (run it after the deployment is live, not during build).
  */
 
 const BASE_URL = "https://mujaaco.com";
-const INDEXNOW_KEY = "1dac02664f4d441084286ceca1a2640e";
+const INDEXNOW_KEY = "c0d3447eddec6385046f371a394a2639";
 const locales = ["en", "ar", "fr"];
 
 const urls = [];
@@ -103,18 +104,18 @@ async function submitBatch(endpoint, batch) {
   try {
     const r = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json; charset=utf-8" },
       body: JSON.stringify({
         host: "mujaaco.com",
         key: INDEXNOW_KEY,
-        keyLocation: `${BASE_URL}/${INDEXNOW_KEY}.txt`,
         urlList: batch,
       }),
       signal: AbortSignal.timeout(15000),
     });
     const ok = r.status === 200 || r.status === 202;
+    const body = await r.text().catch(() => "");
     console.log(
-      `${ok ? "✅" : "⚠️ "} IndexNow ${name}: ${r.status} ${r.statusText} (${batch.length} URLs)`,
+      `${ok ? "✅" : "⚠️ "} IndexNow ${name}: ${r.status} ${r.statusText} (${batch.length} URLs)${ok ? "" : ` — ${body}`}`,
     );
   } catch (e) {
     console.log(

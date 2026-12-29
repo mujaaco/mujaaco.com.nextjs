@@ -1,5 +1,4 @@
-const INDEXNOW_KEY = "1dac02664f4d441084286ceca1a2640e";
-const BASE_URL = "https://mujaaco.com";
+const INDEXNOW_KEY = "c0d3447eddec6385046f371a394a2639";
 
 const SEARCH_ENGINES = [
   "https://www.bing.com/indexnow",
@@ -16,11 +15,10 @@ async function notifyIndexNow(urls: string[]) {
       try {
         const response = await fetch(engine, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json; charset=utf-8" },
           body: JSON.stringify({
             host: "mujaaco.com",
             key: INDEXNOW_KEY,
-            keyLocation: `${BASE_URL}/${INDEXNOW_KEY}.txt`,
             urlList: urls.slice(0, 100),
           }),
           signal: AbortSignal.timeout(15000),
