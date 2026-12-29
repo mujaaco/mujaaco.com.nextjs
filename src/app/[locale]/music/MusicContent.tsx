@@ -598,6 +598,7 @@ export function MusicContent({ locale, t, releases = [] }: MusicContentProps) {
                     height="100%"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
+                    referrerPolicy="strict-origin-when-cross-origin"
                     loading="lazy"
                     className="w-full h-full"
                     title={featuredVideo.title}
@@ -708,6 +709,7 @@ export function MusicContent({ locale, t, releases = [] }: MusicContentProps) {
                           height="100%"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                           allowFullScreen
+                          referrerPolicy="strict-origin-when-cross-origin"
                           loading="lazy"
                           className="w-full h-full"
                           title={release.title}
